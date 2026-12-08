@@ -23,6 +23,9 @@ Retira las copias de la extensión con el nombre anterior. Consulta la
 
 ### Corregido
 
+- **Diagnóstico.** La consola identifica la entrada PlayerRunCmd de SDKTools
+  si la observación de intentos queda indisponible.
+
 - **Empaquetado:** la validación de rutas relativas funciona en Windows y
   permite generar el ZIP nativo con el mismo contrato de contenido que en Linux.
 

@@ -222,3 +222,14 @@ recuperar capacidades reinicia la observación, también a nivel de participante
 2 otro plugin. SpeedWatch suspende la regla y evita Pulse/SetParticipant si el
 controlador pertenece a otro consumidor. Su liberación exige epoch nuevo y
 ventana de preparación; nunca transforma el hueco en recuperación.
+
+## Diagnóstico de PlayerRunCmd
+
+El hook opcional de intentos de ejecución usa la entrada `PlayerRunCmd` de
+`Offsets` en el gamedata `sdktools.games` provisto por SourceMod. Si el archivo no
+carga o el slot falta o es inválido, la consola identifica la entrada y la
+plataforma una vez durante la carga. La extensión conserva la observación de
+bloques de comandos mediante la interfaz del SDK.
+
+En SRCDS Linux x86 build `10097`, se comprobó que la extensión sigue cargando
+si el slot se invalida y avisa qué observación queda indisponible.

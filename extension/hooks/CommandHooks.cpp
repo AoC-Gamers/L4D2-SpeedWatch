@@ -17,12 +17,23 @@ bool SpeedWatchCore::SDK_OnLoad(char* error, size_t maxlen, bool) {
     blockHook_ = SH_ADD_HOOK(IServerGameClients,ProcessUsercmds,clients,SH_MEMBER(this,&SpeedWatchCore::OnProcessUsercmds),false);
     shutdownHook_ = SH_ADD_HOOK(IServerGameDLL,LevelShutdown,gamedll,SH_MEMBER(this,&SpeedWatchCore::OnLevelShutdown),false);
     if (!blockHook_ || !shutdownHook_) { SDK_OnUnload(); std::snprintf(error,maxlen,"Cannot install interface hooks"); return false; }
+#ifdef _WIN32
+    constexpr char platform[] = "windows";
+#else
+    constexpr char platform[] = "linux";
+#endif
     char confError[256]{};
-    if (gameconfs->LoadGameConfigFile("sdktools.games",&gameConfig_,confError,sizeof(confError))) {
-        int offset=0;
-        if (gameConfig_->GetOffset("PlayerRunCmd",&offset) && offset>0) {
-            SH_MANUALHOOK_RECONFIGURE(SpeedWatchRunCommand,offset,0,0); runAvailable_=true;
+    if (gameconfs->LoadGameConfigFile("sdktools.games", &gameConfig_, confError, sizeof(confError))) {
+        int offset = 0;
+        if (gameConfig_->GetOffset("PlayerRunCmd", &offset) && offset > 0) {
+            SH_MANUALHOOK_RECONFIGURE(SpeedWatchRunCommand, offset, 0, 0);
+            runAvailable_ = true;
+        } else {
+            META_CONPRINTF("[SpeedWatch] sdktools.games Offsets \"PlayerRunCmd\" [%s, server]: slot is missing or invalid; command attempts are unavailable\n", platform);
         }
+    } else {
+        META_CONPRINTF("[SpeedWatch] sdktools.games Offsets \"PlayerRunCmd\" [%s, server]: could not load gamedata: %s; command attempts are unavailable\n",
+                       platform, confError[0] ? confError : "SourceMod rejected the file");
     }
     // Missing run offset degrades to block metadata; it does not prevent load.
     sharesys->AddNatives(myself,g_CoreNatives);

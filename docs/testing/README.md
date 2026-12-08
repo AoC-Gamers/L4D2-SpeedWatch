@@ -222,7 +222,7 @@ Validación del conjunto local 0.12.0: 28 pruebas Python/modeladas PASS; product
 SMX y tres variantes de consumidores compilados sin advertencias; extensión ELF32
 Linux, servicio/codec x86 y SourceHook PASS. Servicio/codec x64 bajo ASan/UBSan
 PASS. BanSystem Demo compila sin advertencias con su include público sin cambios
-y pasa `check-lilac-observations.py`, incluidos los marcadores de persistencia.
+y pasa `check-l4d2-guard-observations.py`, incluidos los marcadores de persistencia.
 ZIP Linux validado, sin módulos retirados, harnesses ni documentación técnica; actionlint,
 enlaces locales y `git diff --check` PASS. No se ejecutaron MSVC ni SRCDS.
 
