@@ -103,3 +103,13 @@ No se retiran archivos ni se instala nada por compilar este repositorio.
 
 Los nombres de ZIP y la migración de sus consumidores están en [CI](ci.md).
 La aceptación SRCDS, las mecánicas de juego y BanSystem son comprobaciones separadas.
+
+## Caché local de SourceMod en Linux
+
+`make deps-smx` comparte los paquetes por SHA-256 en
+`${XDG_CACHE_HOME:-$HOME/.cache}/sourcemod`.
+El paquete se verifica contra el SHA-256 fijado por el proyecto. Las instalaciones nuevas conservan su archivo privado y su marcador para verificar el compilador y los includes durante el build.
+
+Para cambiar de ubicación, define `SMX_CACHE_DIR` con una ruta absoluta
+externa al proyecto. Usa `make deps-smx SMX_CACHE_DIR=off` para seguir
+el flujo anterior. La caché local no participa en CI.

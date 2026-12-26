@@ -31,6 +31,8 @@ Retira las copias de la extensión con el nombre anterior. Consulta la
 
 ### Desarrollo
 
+- En Linux local, `make deps-smx` reutiliza paquetes de SourceMod de la caché compartida tras verificar el SHA-256 fijado por el proyecto. La opción `SMX_CACHE_DIR=off` permite omitir la caché.
+
 - **Compilación:** el Makefile raíz concentra la compilación, las pruebas,
   el empaquetado y la validación para uso local y CI.
 - **Análisis estático:** configura Sonar en `.env` y guarda el token en

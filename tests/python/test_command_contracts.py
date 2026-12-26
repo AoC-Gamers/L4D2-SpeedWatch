@@ -52,7 +52,9 @@ class CommandContracts(unittest.TestCase):
         lock.parent.mkdir(parents=True)
         settings = {'url':'https://example.invalid/sdk.tar.gz', 'sha256':hashlib.sha256(content).hexdigest()}
         lock.write_text(json.dumps(settings))
-        with patch.object(module.urllib.request, 'urlopen', side_effect=lambda *a, **kw: io.BytesIO(content)) as download:
+        with patch.dict(os.environ, SMX_CACHE_DIR=str(self.root/'cache')), patch.object(
+            module.urllib.request, 'urlopen', side_effect=lambda *a, **kw: io.BytesIO(content)
+        ) as download:
             self.invoke(module)
             destination = self.root/'.deps/smx/sourcemod-linux'
             self.assertEqual((destination/'package.sha256').read_text().strip(), settings['sha256'])
